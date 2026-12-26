@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方石软件工作室 · 电商 / 教育 / 直播 / 工具 / 小游戏</title>
+<meta name="description" content="独立软件工作室，承接电商、教育、直播、工具、小游戏五类业务，从需求到上架全流程自研。联系 fxj1204@sina.cn">
+<style>
+:root{
+  --canvas:#F7F5F0;
+  --paper:#FFFFFF;
+  --ink:#14161A;
+  --muted:#5F5C55;
+  --accent:#2B4CFF;
+  --warm:#FF6B35;
+  --line:rgba(20,22,26,.12);
+  --line-strong:rgba(20,22,26,.22);
+
+  --r-plate:0px;      /* 版面与图片：直角 */
+  --r-chip:2px;       /* 标签 */
+  --r-pill:999px;     /* 只有可点的才是圆的 */
+
+  --gut:clamp(20px,4.2vw,72px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--canvas);color:var(--ink);
+  font-family:"Inter","PingFang SC",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a[href],button{min-height:24px}
+
+.wrap{padding-inline:var(--gut)}
+.eyebrow{
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;
+}
+
+/* ── 顶栏 ─────────────────────────────────────────────── */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;height:68px;padding-inline:var(--gut);
+  background:rgba(247,245,240,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+header.scrolled{border-bottom-color:var(--line);background:rgba(247,245,240,.94)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.brand i{width:9px;height:9px;background:var(--accent);display:block}
+.brand small{font-size:10.5px;letter-spacing:.18em;color:var(--muted);font-weight:600;margin-left:2px}
+nav{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+nav a{position:relative;padding-block:4px;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s var(--ease)}
+nav a:hover{color:var(--ink)}
+nav a:hover::after{right:0}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 22px;border-radius:var(--r-pill);
+  background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+  transition:transform .25s var(--ease),background .25s;
+}
+.cta:hover{background:#1B39E0;transform:translateY(-1px)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.cta.ghost:hover{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+
+/* ── 首屏 ─────────────────────────────────────────────── */
+.hero{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:stretch;min-height:min(94svh,860px);padding-top:68px;
+}
+.hero-copy{
+  display:flex;flex-direction:column;justify-content:center;
+  gap:26px;padding:clamp(34px,5vw,84px) var(--gut) clamp(34px,5vw,84px) var(--gut);
+}
+h1{
+  font-size:clamp(40px,4.85vw,74px);line-height:.98;letter-spacing:-.028em;
+  font-weight:800;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(15px,1.15vw,18px);color:var(--muted);max-width:30em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.specs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);margin-top:14px;
+}
+.specs div{padding-top:16px}
+.specs b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.specs span{font-size:11.5px;color:var(--muted);letter-spacing:.01em;display:block;white-space:nowrap}
+.hero-media{
+  position:relative;overflow:hidden;background:#EDF1FF;
+  min-height:320px;
+  clip-path:inset(0);
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);animation:heroIn 1.8s var(--ease) both;
+  will-change:transform;
+}
+@keyframes heroIn{from{opacity:.2;transform:scale(1.14)}to{opacity:1;transform:scale(1.04)}}
+.hero-media .tag{
+  position:absolute;left:20px;bottom:20px;z-index:2;
+  padding:7px 12px;background:rgba(255,255,255,.92);border-radius:var(--r-chip);
+  font-size:11.5px;letter-spacing:.14em;color:#2A2D33;font-weight:600;
+}
+
+/* ── 通用段 ───────────────────────────────────────────── */
+section{position:relative}
+.sec{padding-block:clamp(64px,8vw,124px)}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,52px);
+}
+.sec-head h2{
+  font-size:clamp(28px,3.4vw,50px);line-height:1.04;letter-spacing:-.022em;font-weight:800;
+}
+.sec-head h2 small{
+  display:block;font-size:11.5px;letter-spacing:.24em;color:var(--accent);
+  font-weight:700;margin-bottom:14px;
+}
+.sec-head p{color:var(--muted);max-width:26em;font-size:15px}
+
+/* ── 业务网格（不等大）───────────────────────────────────── */
+.biz{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{
+  display:flex;flex-direction:column;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--r-plate);overflow:hidden;
+  transition:border-color .3s var(--ease),transform .4s var(--ease);
+}
+.card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.card .fig{overflow:hidden;background:#EEF2FF;position:relative;flex:1 1 auto}
+.card .fig img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .fig img{transform:scale(1.035)}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .no{
+  font-size:11.5px;letter-spacing:.2em;color:var(--accent);font-weight:700;
+}
+.card h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.card p{font-size:14px;color:var(--muted);line-height:1.7}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.card li{
+  font-size:12px;color:#33363D;background:transparent;border:1px solid var(--line);
+  padding:4px 9px;border-radius:var(--r-chip);letter-spacing:.01em;
+}
+.c1{grid-column:span 7}
+.c2{grid-column:span 5}
+.c3,.c4,.c5{grid-column:span 4}
+.c1 .fig{aspect-ratio:auto;min-height:300px}
+.c2 .fig{aspect-ratio:auto;min-height:300px}
+.c3 .fig,.c4 .fig,.c5 .fig{aspect-ratio:4/3}
+
+/* ── 流程 ─────────────────────────────────────────────── */
+.flow{border-top:1px solid var(--line)}
+.steps{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-bottom:1px solid var(--line);
+}
+.step{
+  padding:30px 26px 34px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+}
+.step:last-child{border-right:0}
+.step b{
+  font-size:13px;color:var(--accent);letter-spacing:.16em;font-weight:700;
+}
+.step h4{font-size:18px;font-weight:750;letter-spacing:-.01em}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.68}
+.flow-fig{margin-top:14px;overflow:hidden;background:#F0F4FF}
+.flow-fig img{width:100%;height:clamp(180px,26vw,340px);object-fit:cover;object-position:center}
+
+/* ── 工作方式 ─────────────────────────────────────────── */
+.about{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.about-fig{overflow:hidden;background:#F2EEE6;position:relative;min-height:380px}
+.about-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.principles{display:flex;flex-direction:column;justify-content:center}
+.principle{
+  display:grid;grid-template-columns:44px 1fr;gap:18px;
+  padding:22px 0;border-top:1px solid var(--line);
+}
+.principle:first-of-type{border-top:0;padding-top:0}
+.principle .n{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700;padding-top:4px}
+.principle h4{font-size:18.5px;font-weight:750;margin-bottom:6px;letter-spacing:-.01em}
+.principle p{font-size:14px;color:var(--muted);line-height:1.72}
+
+/* ── 技术栈（细线表，不用卡片阵列）────────────────────── */
+.stack{border-top:1px solid var(--line-strong)}
+.stack-row{
+  display:grid;grid-template-columns:180px minmax(0,1fr) 220px;
+  gap:24px;align-items:baseline;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.stack-row dt{font-size:12px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.stack-row dd{font-size:15.5px;line-height:1.7}
+.stack-row .out{font-size:12.5px;color:var(--muted);text-align:right;letter-spacing:.02em}
+
+/* ── 联系 ─────────────────────────────────────────────── */
+.contact{background:var(--accent);color:#fff;padding-block:clamp(64px,8vw,116px)}
+.contact .eyebrow{color:rgba(255,255,255,.72)}
+.contact h2{
+  font-size:clamp(32px,4.6vw,64px);line-height:1.02;letter-spacing:-.026em;
+  font-weight:800;margin:16px 0 30px;max-width:16em;
+}
+.mail{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:clamp(19px,2.4vw,32px);font-weight:700;letter-spacing:-.01em;
+  padding-bottom:6px;border-bottom:2px solid rgba(255,255,255,.42);
+  transition:border-color .3s var(--ease),gap .3s var(--ease);
+}
+.mail:hover{border-color:#fff;gap:22px}
+.mail span{font-size:.7em;opacity:.8}
+.contact-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:44px;font-size:13.5px;color:rgba(255,255,255,.78)}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+footer{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);
+}
+footer a:hover{color:var(--ink)}
+
+/* ── 入场揭示 ─────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-media{order:-1;min-height:44svh}
+  .biz{grid-template-columns:repeat(6,1fr)}
+  .c1,.c2{grid-column:span 6}
+  .c3,.c4{grid-column:span 3}
+  .c5{grid-column:span 6}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+  .about{grid-template-columns:1fr}
+  .stack-row{grid-template-columns:120px minmax(0,1fr)}
+  .stack-row .out{grid-column:2;text-align:left}
+}
+@media(max-width:720px){
+  header{height:60px}
+  .hero{padding-top:60px}
+  nav{display:none}
+  h1{font-size:clamp(38px,10.5vw,54px)}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs span{white-space:normal}
+  .specs div:nth-child(3){padding-top:16px}
+  .biz{grid-template-columns:1fr;gap:12px}
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 1}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .stack-row{grid-template-columns:1fr;gap:6px}
+  .stack-row .out{grid-column:1}
+  footer{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .hero-media img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="brand" href="#top"><i></i>方石软件<small>FANGSHI STUDIO</small></a>
+  <nav>
+    <a href="#biz">业务</a>
+    <a href="#flow">流程</a>
+    <a href="#about">方式</a>
+    <a href="#stack">技术</a>
+  </nav>
+  <a class="cta" href="mailto:fxj1204@sina.cn">聊聊项目</a>
+</header>
+
+<!-- 首屏：左巨字 + 右满版插画 -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <span class="eyebrow">独立软件工作室 · 全流程自研</span>
+    <h1>把想法做成<br>能上架的产品<em>。</em></h1>
+    <p class="lead">电商、教育、直播、工具、小游戏，五条业务线。从需求梳理到 App Store 过审，一个人盯到底，不留交接损耗。</p>
+    <div class="hero-actions">
+      <a class="cta" href="mailto:fxj1204@sina.cn?subject=%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">发一封需求邮件</a>
+      <a class="cta ghost" href="#biz">看能做什么</a>
+    </div>
+    <div class="specs">
+      <div><b>5</b><span>业务线</span></div>
+      <div><b>3 端</b><span>iOS · Android · Web</span></div>
+      <div><b>全流程</b><span>需求到上架</span></div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="https://aka.doubaocdn.com/s/Qyw99tVsoa" alt="悬浮的界面面板、数据图表与进度环插画" width="1881" height="1254">
+    <span class="tag">需求 → 原型 → 开发 → 上架</span>
+  </div>
+</section>
+
+<!-- 01 业务 -->
+<section class="sec wrap" id="biz">
+  <div class="sec-head rv">
+    <h2><small>01 / 业务</small>五条线，每条都跑通过完整交付</h2>
+    <p>不做"什么都能做"的清单，只做真正写过、上过架的方向。</p>
+  </div>
+
+  <div class="biz">
+    <article class="card c1 rv">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/zQexqSpLIF" alt="购物App界面、购物车与包裹插画" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">01 — E-COMMERCE</span>
+        <h3>电商</h3>
+        <p>商品详情、购物车、下单支付、订单售后，一条链路做完整。移动端商城与店铺工具都算在内，重点是把转化路径上的每一步都做顺。</p>
+        <ul><li>商城 App</li><li>店铺工具</li><li>支付对接</li><li>订单后台</li></ul>
+      </div>
+    </article>
+
+    <article class="card c2 rv d1">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/GU10BeDVlO" alt="课程播放器、书本与进度环插画" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">02 — EDUCATION</span>
+        <h3>教育</h3>
+        <p>课程内容、学习进度、练习与批改。界面要经得起长时间看，家长和学生两端都要能看懂。</p>
+        <ul><li>课程与进度</li><li>练习评测</li><li>讲义排版</li></ul>
+      </div>
+    </article>
+
+    <article class="card c3 rv">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/loYAF62wQO" alt="摄像镜头、麦克风与礼物盒插画" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">03 — LIVE</span>
+        <h3>直播</h3>
+        <p>推流、连麦、弹幕与礼物，弱网下先保住不断流。</p>
+        <ul><li>推拉流</li><li>弹幕</li><li>礼物特效</li></ul>
+      </div>
+    </article>
+
+    <article class="card c4 rv d1">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/NzmoHHs8Co" alt="手机、平板、电脑与仪表盘插画" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">04 — TOOLS</span>
+        <h3>工具</h3>
+        <p>一个功能做到极致，打开就用，不让人学。</p>
+        <ul><li>iOS 原生</li><li>多端同步</li><li>离线可用</li></ul>
+      </div>
+    </article>
+
+    <article class="card c5 rv d2">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/guV1xp3rFw" alt="关卡格子、管道与小球插画" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">05 — MINI GAMES</span>
+        <h3>小游戏</h3>
+        <p>关卡设计、数值与广告变现，能上抖音与微信小游戏平台。</p>
+        <ul><li>关卡系统</li><li>广告变现</li><li>短视频传播</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 02 流程 -->
+<section class="sec flow" id="flow">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2><small>02 / 流程</small>四步交付，每步都有东西可看</h2>
+      <p>不做"先付钱再等消息"的合作。每推进一步，你都拿到一个能打开的东西。</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="steps">
+      <div class="step rv"><b>STEP 01</b><h4>需求梳理</h4><p>把想法拆成功能清单与优先级，明确第一版做到哪、哪些先不做。</p></div>
+      <div class="step rv d1"><b>STEP 02</b><h4>原型与视觉</h4><p>可点的原型加一套完整的界面规范，先看再做，避免做完返工。</p></div>
+      <div class="step rv d2"><b>STEP 03</b><h4>开发联调</h4><p>按周交付可安装的版本，接口、支付、推送在真机上验证过再算完。</p></div>
+      <div class="step rv d3"><b>STEP 04</b><h4>上架与运维</h4><p>审核材料、隐私政策、上架被拒的申诉，连同后续版本迭代一并负责。</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="flow-fig rv"><img src="https://aka.doubaocdn.com/s/oj9BmwaYpO" alt="从草图到界面再到发布按钮的流程插画" width="1773" height="1330" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 03 工作方式 -->
+<section class="sec wrap" id="about">
+  <div class="sec-head rv">
+    <h2><small>03 / 方式</small>工作室不大，所以每条线都由我本人经手</h2>
+  </div>
+  <div class="about">
+    <div class="about-fig rv">
+      <img src="https://aka.doubaocdn.com/s/iJZVBVghge" alt="工作台俯视：笔记本、草图、色卡与咖啡" width="1773" height="1330" loading="lazy">
+    </div>
+    <div class="principles rv d1">
+      <div class="principle">
+        <span class="n">A</span>
+        <div>
+          <h4>一个人从需求跟到上架</h4>
+          <p>没有中间层传话。你说的问题，改代码的就是听你说的人。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="n">B</span>
+        <div>
+          <h4>先给能点开的东西</h4>
+          <p>原型、测试包、上架截图，每一步都有实物，不用靠想象验收。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="n">C</span>
+        <div>
+          <h4>上架不是终点</h4>
+          <p>审核驳回、系统升级导致的闪退、新机型适配，交付后照样处理。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 技术 -->
+<section class="sec wrap" id="stack">
+  <div class="sec-head rv">
+    <h2><small>04 / 技术</small>用什么写，交付什么</h2>
+    <p>技术栈按项目选，不为了新技术硬套。</p>
+  </div>
+  <dl class="stack rv">
+    <div class="stack-row">
+      <dt>iOS</dt>
+      <dd>Swift / SwiftUI，复杂界面回落到 Objective-C</dd>
+      <div class="out">App Store 上架</div>
+    </div>
+    <div class="stack-row">
+      <dt>Android</dt>
+      <dd>Kotlin 原生，按需接入推送与支付 SDK</dd>
+      <div class="out">应用商店上架</div>
+    </div>
+    <div class="stack-row">
+      <dt>跨端</dt>
+      <dd>Flutter，一套代码出 iOS / Android / Web</dd>
+      <div class="out">三端同步发版</div>
+    </div>
+    <div class="stack-row">
+      <dt>Web 与小程序</dt>
+      <dd>单页应用与微信、抖音小程序</dd>
+      <div class="out">官网 / 活动页 / 小游戏</div>
+    </div>
+    <div class="stack-row">
+      <dt>服务端</dt>
+      <dd>Node.js 与 Go，接口、账号、订单与内容管理</dd>
+      <div class="out">部署与运维</div>
+    </div>
+  </dl>
+</section>
+
+<!-- 05 联系 -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">05 / 联系</span>
+    <h2>有想法，就先写一封信。</h2>
+    <a class="mail" href="mailto:fxj1204@sina.cn?subject=%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">fxj1204@sina.cn <span>→</span></a>
+    <div class="contact-foot">
+      <span>邮件里写清三件事更好回复：做什么、给谁用、什么时候要。</span>
+      <span>方石软件工作室 · FANGSHI STUDIO</span>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 方石软件工作室</span>
+  <span><a href="mailto:fxj1204@sina.cn">fxj1204@sina.cn</a> · <a href="#top">回到顶部</a></span>
+</footer>
+
+<script>
+/* 顶栏描边 */
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>12);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* 入场揭示 */
+if(!('IntersectionObserver' in window)||/[?&]static=1/.test(location.search)){
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+
+/* 首屏图轻微视差 */
+const hm=document.querySelector('.hero-media img');
+if(hm&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let t=false;
+  addEventListener('scroll',()=>{
+    if(t)return;t=true;
+    requestAnimationFrame(()=>{
+      const y=Math.min(scrollY,900);
+      hm.style.transform=`scale(1.04) translateY(${y*0.055}px)`;
+      t=false;
+    });
+  },{passive:true});
+}
+</script>
+</body>
+</html>
