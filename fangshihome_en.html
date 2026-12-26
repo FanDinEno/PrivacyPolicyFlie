@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fangshi Studio — E-commerce, Education, Live, Tools & Mini Games</title>
+<meta name="description" content="An independent software studio building apps across e-commerce, education, live streaming, tools and mini games — from the first call to App Store review. Write to fxj1204@sina.cn.">
+<style>
+:root{
+  --canvas:#F7F5F0;
+  --paper:#FFFFFF;
+  --ink:#14161A;
+  --muted:#5F5C55;
+  --accent:#2B4CFF;
+  --warm:#FF6B35;
+  --line:rgba(20,22,26,.12);
+  --line-strong:rgba(20,22,26,.22);
+
+  --r-plate:0px;
+  --r-chip:2px;
+  --r-pill:999px;
+
+  --gut:clamp(20px,4.2vw,72px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--canvas);color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a[href],button{min-height:24px}
+
+.wrap{padding-inline:var(--gut)}
+.eyebrow{
+  font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;
+}
+
+/* ── header ───────────────────────────────────────────── */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;height:68px;padding-inline:var(--gut);
+  background:rgba(247,245,240,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+header.scrolled{border-bottom-color:var(--line);background:rgba(247,245,240,.94)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand i{width:9px;height:9px;background:var(--accent);display:block}
+.brand small{font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600;margin-left:4px}
+nav{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+nav a{position:relative;padding-block:4px;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s var(--ease)}
+nav a:hover{color:var(--ink)}
+nav a:hover::after{right:0}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 22px;border-radius:var(--r-pill);
+  background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+  transition:transform .25s var(--ease),background .25s;
+}
+.cta:hover{background:#1B39E0;transform:translateY(-1px)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.cta.ghost:hover{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+
+/* ── hero ─────────────────────────────────────────────── */
+.hero{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:stretch;min-height:min(94svh,860px);padding-top:68px;
+}
+.hero-copy{
+  display:flex;flex-direction:column;justify-content:center;
+  gap:26px;padding:clamp(34px,5vw,84px) var(--gut);
+}
+h1{
+  font-size:clamp(44px,5.35vw,82px);line-height:.96;letter-spacing:-.035em;
+  font-weight:800;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(15px,1.1vw,17.5px);color:var(--muted);max-width:32em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.specs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);margin-top:14px;
+}
+.specs div{padding-top:16px}
+.specs b{display:block;font-size:21px;font-weight:800;letter-spacing:-.015em}
+.specs span{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap}
+.hero-media{
+  position:relative;overflow:hidden;background:#EDF1FF;
+  min-height:320px;clip-path:inset(0);
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);animation:heroIn 1.8s var(--ease) both;
+  will-change:transform;
+}
+@keyframes heroIn{from{opacity:.2;transform:scale(1.14)}to{opacity:1;transform:scale(1.04)}}
+.hero-media .tag{
+  position:absolute;left:20px;bottom:20px;z-index:2;
+  padding:7px 12px;background:rgba(255,255,255,.92);border-radius:var(--r-chip);
+  font-size:11px;letter-spacing:.12em;color:#2A2D33;font-weight:600;text-transform:uppercase;
+}
+
+/* ── sections ─────────────────────────────────────────── */
+section{position:relative}
+.sec{padding-block:clamp(64px,8vw,124px)}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,52px);
+}
+.sec-head h2{
+  font-size:clamp(28px,3.3vw,48px);line-height:1.06;letter-spacing:-.028em;font-weight:800;
+  max-width:18em;
+}
+.sec-head h2 small{
+  display:block;font-size:11px;letter-spacing:.26em;color:var(--accent);
+  font-weight:700;margin-bottom:14px;text-transform:uppercase;
+}
+.sec-head p{color:var(--muted);max-width:24em;font-size:15px}
+
+/* ── business grid ────────────────────────────────────── */
+.biz{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{
+  display:flex;flex-direction:column;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--r-plate);overflow:hidden;
+  transition:border-color .3s var(--ease),transform .4s var(--ease);
+}
+.card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.card .fig{overflow:hidden;background:#EEF2FF;position:relative;flex:1 1 auto}
+.card .fig img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .fig img{transform:scale(1.035)}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .no{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.card h3{font-size:22px;font-weight:800;letter-spacing:-.015em}
+.card p{font-size:14px;color:var(--muted);line-height:1.68}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.card li{
+  font-size:11.5px;color:#33363D;border:1px solid var(--line);
+  padding:4px 9px;border-radius:var(--r-chip);
+}
+.c1{grid-column:span 7}
+.c2{grid-column:span 5}
+.c3,.c4,.c5{grid-column:span 4}
+.c1 .fig,.c2 .fig{aspect-ratio:auto;min-height:300px}
+.c3 .fig,.c4 .fig,.c5 .fig{aspect-ratio:4/3}
+
+/* ── process ──────────────────────────────────────────── */
+.flow{border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.step{
+  padding:30px 26px 34px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+}
+.step:last-child{border-right:0}
+.step b{font-size:11.5px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+.step h4{font-size:17.5px;font-weight:750;letter-spacing:-.015em}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.66}
+.flow-fig{margin-top:14px;overflow:hidden;background:#F0F4FF}
+.flow-fig img{width:100%;height:clamp(180px,26vw,340px);object-fit:cover;object-position:center}
+
+/* ── approach ─────────────────────────────────────────── */
+.about{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.about-fig{overflow:hidden;background:#F2EEE6;position:relative;min-height:380px}
+.about-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.principles{display:flex;flex-direction:column;justify-content:center}
+.principle{display:grid;grid-template-columns:40px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.principle:first-of-type{border-top:0;padding-top:0}
+.principle .n{font-size:11.5px;letter-spacing:.18em;color:var(--accent);font-weight:700;padding-top:4px}
+.principle h4{font-size:18px;font-weight:750;margin-bottom:6px;letter-spacing:-.015em}
+.principle p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* ── stack ────────────────────────────────────────────── */
+.stack{border-top:1px solid var(--line-strong)}
+.stack-row{
+  display:grid;grid-template-columns:200px minmax(0,1fr) 220px;
+  gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);
+}
+.stack-row dt{font-size:11.5px;letter-spacing:.2em;color:var(--muted);font-weight:600;text-transform:uppercase}
+.stack-row dd{font-size:15.5px;line-height:1.68}
+.stack-row .out{font-size:12.5px;color:var(--muted);text-align:right}
+
+/* ── contact ──────────────────────────────────────────── */
+.contact{background:var(--accent);color:#fff;padding-block:clamp(64px,8vw,116px)}
+.contact .eyebrow{color:rgba(255,255,255,.72)}
+.contact h2{
+  font-size:clamp(32px,4.4vw,62px);line-height:1.04;letter-spacing:-.032em;
+  font-weight:800;margin:16px 0 30px;max-width:14em;
+}
+.mail{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:clamp(19px,2.2vw,30px);font-weight:700;letter-spacing:-.015em;
+  padding-bottom:6px;border-bottom:2px solid rgba(255,255,255,.42);
+  transition:border-color .3s var(--ease),gap .3s var(--ease);
+}
+.mail:hover{border-color:#fff;gap:22px}
+.mail span{font-size:.7em;opacity:.8}
+.contact-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:44px;font-size:13.5px;color:rgba(255,255,255,.78);max-width:62em}
+
+/* ── footer ───────────────────────────────────────────── */
+footer{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);
+}
+footer a:hover{color:var(--ink)}
+
+/* ── reveal ───────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-media{order:-1;min-height:44svh}
+  .biz{grid-template-columns:repeat(6,1fr)}
+  .c1,.c2{grid-column:span 6}
+  .c3,.c4{grid-column:span 3}
+  .c5{grid-column:span 6}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+  .about{grid-template-columns:1fr}
+  .stack-row{grid-template-columns:140px minmax(0,1fr)}
+  .stack-row .out{grid-column:2;text-align:left}
+}
+@media(max-width:720px){
+  header{height:60px}
+  .hero{padding-top:60px}
+  nav{display:none}
+  h1{font-size:clamp(38px,10vw,52px)}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs span{white-space:normal}
+  .specs div:nth-child(3){padding-top:16px}
+  .biz{grid-template-columns:1fr;gap:12px}
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 1}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .stack-row{grid-template-columns:1fr;gap:6px}
+  .stack-row .out{grid-column:1}
+  footer{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .hero-media img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="brand" href="#top"><i></i>Fangshi Studio<small>方石软件</small></a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#approach">Approach</a>
+    <a href="#stack">Stack</a>
+  </nav>
+  <a class="cta" href="mailto:fxj1204@sina.cn">Start a project</a>
+</header>
+
+<!-- hero -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <span class="eyebrow">Independent software studio · end to end</span>
+    <h1>From idea<br>to shipped<em>.</em></h1>
+    <p class="lead">E-commerce, education, live streaming, tools and mini games — five lines of work. One person takes it from the first call to App Store review, with nobody in between.</p>
+    <div class="hero-actions">
+      <a class="cta" href="mailto:fxj1204@sina.cn?subject=Project%20enquiry">Send a brief</a>
+      <a class="cta ghost" href="#work">See the work</a>
+    </div>
+    <div class="specs">
+      <div><b>5</b><span>lines of work</span></div>
+      <div><b>3</b><span>iOS · Android · Web</span></div>
+      <div><b>End to end</b><span>idea to launch</span></div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="https://aka.doubaocdn.com/s/Qyw99tVsoa" alt="Illustration of floating interface panels, charts and a progress ring" width="1881" height="1254">
+    <span class="tag">Brief → prototype → build → launch</span>
+  </div>
+</section>
+
+<!-- 01 work -->
+<section class="sec wrap" id="work">
+  <div class="sec-head rv">
+    <h2><small>01 / Work</small>Five lines, each one delivered end to end</h2>
+    <p>No "we do everything" list. Only the things we have actually built and shipped.</p>
+  </div>
+
+  <div class="biz">
+    <article class="card c1 rv">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/zQexqSpLIF" alt="Shopping app interface, cart and parcels" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">01 — E-commerce</span>
+        <h3>E-commerce</h3>
+        <p>Product pages, cart, checkout and after-sales — the whole chain. Mobile storefronts and shop-side tools both, with the attention on every step that affects conversion.</p>
+        <ul><li>Storefront app</li><li>Shop tools</li><li>Payments</li><li>Order admin</li></ul>
+      </div>
+    </article>
+
+    <article class="card c2 rv d1">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/GU10BeDVlO" alt="Course player, books and a progress ring" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">02 — Education</span>
+        <h3>Education</h3>
+        <p>Lessons, progress, practice and grading. Interfaces that hold up over long sessions, readable for both students and parents.</p>
+        <ul><li>Courses & progress</li><li>Quizzes</li><li>Course materials</li></ul>
+      </div>
+    </article>
+
+    <article class="card c3 rv">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/loYAF62wQO" alt="Camera lens, microphone and gift box" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">03 — Live</span>
+        <h3>Live streaming</h3>
+        <p>Ingest, co-host, chat and gifts — keeping the stream alive on weak networks first.</p>
+        <ul><li>Streaming</li><li>Chat</li><li>Gift effects</li></ul>
+      </div>
+    </article>
+
+    <article class="card c4 rv d1">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/NzmoHHs8Co" alt="Phone, tablet, desktop and dial interfaces" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">04 — Tools</span>
+        <h3>Tools</h3>
+        <p>One job, done properly. Open it, use it, no manual needed.</p>
+        <ul><li>Native iOS</li><li>Multi-device sync</li><li>Offline first</li></ul>
+      </div>
+    </article>
+
+    <article class="card c5 rv d2">
+      <div class="fig"><img src="https://aka.doubaocdn.com/s/guV1xp3rFw" alt="Level tiles, pipes and a rolling ball" width="1662" height="1418" loading="lazy"></div>
+      <div class="body">
+        <span class="no">05 — Mini games</span>
+        <h3>Mini games</h3>
+        <p>Level design, tuning and ad monetisation, shipped to Douyin and WeChat mini-game platforms.</p>
+        <ul><li>Level systems</li><li>Ad monetisation</li><li>Short-video hooks</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 02 process -->
+<section class="sec flow" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2><small>02 / Process</small>Four steps, each with something to open</h2>
+      <p>No "pay first, wait and see" arrangements. Every step ends with something you can open.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="steps">
+      <div class="step rv"><b>Step 01</b><h4>Discovery</h4><p>Turn the idea into a feature list and priorities. What version one covers, and what waits.</p></div>
+      <div class="step rv d1"><b>Step 02</b><h4>Prototype & UI</h4><p>A clickable prototype and one consistent interface spec. Look before building, so nothing gets rebuilt.</p></div>
+      <div class="step rv d2"><b>Step 03</b><h4>Build & integrate</h4><p>Installable builds every week. APIs, payments and push count as done only after they work on a real device.</p></div>
+      <div class="step rv d3"><b>Step 04</b><h4>Launch & maintain</h4><p>Review materials, privacy policy, appeals if a build is rejected — and the releases that follow.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="flow-fig rv"><img src="https://aka.doubaocdn.com/s/oj9BmwaYpO" alt="Sketch turning into an interface and then a launch button" width="1773" height="1330" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 03 approach -->
+<section class="sec wrap" id="approach">
+  <div class="sec-head rv">
+    <h2><small>03 / Approach</small>Small studio. Every line is mine.</h2>
+  </div>
+  <div class="about">
+    <div class="about-fig rv">
+      <img src="https://aka.doubaocdn.com/s/iJZVBVghge" alt="Desk from above: laptop, sketches, colour chips and coffee" width="1773" height="1330" loading="lazy">
+    </div>
+    <div class="principles rv d1">
+      <div class="principle">
+        <span class="n">A</span>
+        <div>
+          <h4>One person, first call to launch</h4>
+          <p>No layers in between. Whoever hears the problem is the one changing the code.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="n">B</span>
+        <div>
+          <h4>Something clickable at every step</h4>
+          <p>Prototypes, test builds, store screenshots. You verify with the real thing, not with imagination.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="n">C</span>
+        <div>
+          <h4>Launch is not the finish line</h4>
+          <p>Rejections, crashes after a system update, new device sizes — still handled after delivery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 stack -->
+<section class="sec wrap" id="stack">
+  <div class="sec-head rv">
+    <h2><small>04 / Stack</small>What we build with, what you get</h2>
+    <p>Chosen per project, not to show off a new framework.</p>
+  </div>
+  <dl class="stack rv">
+    <div class="stack-row">
+      <dt>iOS</dt>
+      <dd>Swift / SwiftUI, dropping to Objective-C where the interface demands it</dd>
+      <div class="out">App Store release</div>
+    </div>
+    <div class="stack-row">
+      <dt>Android</dt>
+      <dd>Native Kotlin, with push and payment SDKs wired in as needed</dd>
+      <div class="out">Store release</div>
+    </div>
+    <div class="stack-row">
+      <dt>Cross-platform</dt>
+      <dd>Flutter — one codebase for iOS, Android and web</dd>
+      <div class="out">Three targets, one release</div>
+    </div>
+    <div class="stack-row">
+      <dt>Web & mini apps</dt>
+      <dd>Single-page apps, plus WeChat and Douyin mini programs</dd>
+      <div class="out">Sites / campaigns / mini games</div>
+    </div>
+    <div class="stack-row">
+      <dt>Backend</dt>
+      <dd>Node.js and Go — APIs, accounts, orders and content management</dd>
+      <div class="out">Deploy & operate</div>
+    </div>
+  </dl>
+</section>
+
+<!-- 05 contact -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">05 / Contact</span>
+    <h2>Got an idea? Write first.</h2>
+    <a class="mail" href="mailto:fxj1204@sina.cn?subject=Project%20enquiry">fxj1204@sina.cn <span>→</span></a>
+    <div class="contact-foot">
+      <span>Three things get a faster reply: what it is, who it's for, and when you need it.</span>
+      <span>Fangshi Studio · 方石软件工作室</span>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Fangshi Studio</span>
+  <span><a href="mailto:fxj1204@sina.cn">fxj1204@sina.cn</a> · <a href="#top">Back to top</a></span>
+</footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>12);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+if(!('IntersectionObserver' in window)||/[?&]static=1/.test(location.search)){
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+
+const hm=document.querySelector('.hero-media img');
+if(hm&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let t=false;
+  addEventListener('scroll',()=>{
+    if(t)return;t=true;
+    requestAnimationFrame(()=>{
+      const y=Math.min(scrollY,900);
+      hm.style.transform=`scale(1.04) translateY(${y*0.055}px)`;
+      t=false;
+    });
+  },{passive:true});
+}
+</script>
+</body>
+</html>
